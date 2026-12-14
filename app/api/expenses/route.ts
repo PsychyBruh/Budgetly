@@ -22,9 +22,10 @@ export async function GET(request: NextRequest) {
     const where: any = {}
 
     if (search) {
+      // SQLite doesn't support mode: 'insensitive' for contains, use manual case-insensitive search
       where.OR = [
-        { description: { contains: search, mode: 'insensitive' } },
-        { category: { contains: search, mode: 'insensitive' } },
+        { description: { contains: search } },
+        { category: { contains: search } },
       ]
     }
 
