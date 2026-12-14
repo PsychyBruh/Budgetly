@@ -1,6 +1,5 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -28,20 +27,18 @@ interface ChartProps {
 }
 
 export function Chart({ data }: ChartProps) {
-  const chartRef = useRef<HTMLCanvasElement>(null)
-
   const chartData = {
     labels: data.map((d) => d.category),
     datasets: [
       {
         data: data.map((d) => d.total),
         backgroundColor: [
-          'rgba(251, 191, 36, 0.8)',   // Food - amber
-          'rgba(59, 130, 246, 0.8)',   // Transport - blue
-          'rgba(236, 72, 153, 0.8)',   // Entertainment - pink
-          'rgba(99, 102, 241, 0.8)',   // Shopping - indigo
-          'rgba(34, 197, 94, 0.8)',    // Health - green
-          'rgba(107, 114, 128, 0.8)',  // Other - gray
+          'rgba(251, 191, 36, 0.8)',
+          'rgba(59, 130, 246, 0.8)',
+          'rgba(236, 72, 153, 0.8)',
+          'rgba(99, 102, 241, 0.8)',
+          'rgba(34, 197, 94, 0.8)',
+          'rgba(107, 114, 128, 0.8)',
         ],
         borderColor: [
           'rgba(251, 191, 36, 1)',
@@ -94,7 +91,7 @@ export function Chart({ data }: ChartProps) {
 
   return (
     <div style={{ height: '300px' }}>
-      <Doughnut ref={chartRef} data={chartData} options={options} />
+      <Doughnut data={chartData} options={options} />
     </div>
   )
 }
